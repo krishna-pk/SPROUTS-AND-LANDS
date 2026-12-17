@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Minecraft";
+  src: url("./assets/01 - Logo , Color Palette and Fonts/FONTS/Minecraft.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Serif Text";
+  src: url("./assets/01 - Logo , Color Palette and Fonts/FONTS/DMSerifText-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Serif Text";
+  src: url("./assets/01 - Logo , Color Palette and Fonts/FONTS/DMSerifText-Italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@theme {
+  --font-display: "Minecraft", ui-monospace, monospace;
+  --font-serif: "DM Serif Text", Georgia, "Times New Roman", serif;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Official Sprouts and Lands Color Palette Tokens */
+  --color-cream: #FAF6EA;
+  --color-parchment: #F3E5C2;
+  --color-parchment-deep: #E8CFA6;
+  --color-wood-light: #C49A6C;
+  --color-wood: #AA7959;
+  --color-wood-dark: #754C60;
+  --color-bark: #645552;
+  --color-ink: #262E30;
+  --color-slate-deep: #353738;
+  --color-slate-muted: #545959;
+  --color-moss-dark: #566560;
+  --color-moss: #67835C;
+  --color-sprout: #78A158;
+  --color-sprout-bright: #8DB15D;
+  --color-meadow: #A4C263;
+  --color-mint-glow: #DFF0BB;
+  --color-stream: #7BA6B4;
+  --color-sky: #99C5DE;
+  --color-twilight: #4A588E;
+  --color-twilight-deep: #504086;
+  --color-honey: #D79E61;
+  --color-sun-gold: #EEBA77;
+  --color-sun-pale: #F7EBAA;
+  --color-blossom: #BD757E;
+  --color-blossom-soft: #E8B5AC;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-serif);
+    color: var(--color-ink);
+    background-color: var(--color-cream);
+  }
+
+  h1, h2, h3, .font-pixel {
+    font-family: var(--font-display);
+  }
+}
+
+/* Crisp pixel-art rendering for sprites */
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Storybook wooden frame card styling inspired by official UI kit */
+.wood-frame {
+  border: 3px solid #7B6762;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -3px 0 rgba(100, 85, 82, 0.28),
+    0 14px 32px -12px rgba(38, 46, 48, 0.22);
+}
+
+.parchment-card {
+  background-color: #FAF6EA;
+  border: 2px solid #C49A6C;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 10px 28px -10px rgba(53, 55, 56, 0.14);
+}
+
+/* Native modal dialog top-layer containment (modern-web-guidance) */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(25, 29, 30, 0.84);
+  backdrop-filter: blur(6px);
+}
+
+/* Deferred form validation states */
+.field-input:is(:user-invalid, .user-invalid-fallback) {
+  border-color: #A35B70;
+  background-color: #FDF2F4;
+}
+
+.field-input:is(:user-valid, .user-valid-fallback) {
+  border-color: #67835C;
+}
+
+/* Subtle tasteful animations */
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes hop-joy {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  35% {
+    transform: translateY(-18px) scale(1.04, 0.96);
+  }
+  70% {
+    transform: translateY(0) scale(0.98, 1.03);
+  }
+}
+
+@keyframes firefly-drift {
+  0%, 100% {
+    opacity: 0.25;
+    transform: translate(0px, 0px) scale(0.9);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translate(10px, -14px) scale(1.15);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 4.5s ease-in-out infinite;
+}
+
+.animate-hop-joy {
+  animation: hop-joy 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-firefly {
+  animation: firefly-drift 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-hop-joy,
+  .animate-firefly {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
